@@ -73,8 +73,6 @@ function bgSea(ctx, run) {
     for (let x = 0; x <= W; x += 20) ctx.lineTo(x, 120 + i * 130 + Math.sin(x / 90 + i * 2) * 12);
     ctx.stroke();
   }
-  text(ctx, '🌶️', 40, 760, 34, '#fff');
-  text(ctx, '⛵', 1210, 120, 30, '#fff');
 }
 
 const TYPE_COLOR = { attack: '#a83c22', skill: '#1f6f8b', power: '#6b3fa0' };
@@ -146,15 +144,15 @@ function drawEnemy(ctx, e, x, y, size, run) {
     let label = '?', icon = '❓';
     if (m.k === 'atk') { label = `${m.d + e.str}${m.hits ? '×' + m.hits : ''}`; icon = '⚔️'; }
     if (m.k === 'block') { label = `+${m.b}`; icon = '🛡️'; }
-    if (m.k === 'vuln') { label = `${m.d} 💔${m.v}`; icon = '💔'; }
-    if (m.k === 'weak') { label = `${m.d} 😖${m.w}`; icon = '😖'; }
-    if (m.k === 'poison') { label = `${m.d} ☠️${m.p}`; icon = '☠️'; }
+    if (m.k === 'vuln') { label = `⚔️${m.d} 💔${m.v}`; icon = '💔'; }
+    if (m.k === 'weak') { label = `⚔️${m.d} 😖${m.w}`; icon = '😖'; }
+    if (m.k === 'poison') { label = `⚔️${m.d} ☠️${m.p}`; icon = '☠️'; }
     if (m.k === 'str') { label = `💪+${m.s}`; icon = '💪'; }
     if (m.k === 'heal') { label = `+${m.h} ❤️`; icon = '❤️'; }
     ctx.beginPath(); ctx.arc(x + s - 8, y - 6, 30, 0, Math.PI * 2);
     ctx.fillStyle = '#f3e2c0'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.gold; ctx.stroke();
     text(ctx, icon, x + s - 8, y - 14, 17, '#fff', 'center');
-    text(ctx, label, x + s - 8, y + 8, 13, C.ink, 'center', 'bold');
+    text(ctx, label, x + s - 8, y + 8, label.length > 4 ? 11 : 13, C.ink, 'center', 'bold');
     text(ctx, 'NIAT', x + s - 8, y - 44, 10, C.gold, 'center', 'bold');
   }
 }
@@ -245,7 +243,7 @@ function drawMap(ctx, run, zones, mouse) {
       ctx.fill();
       ctx.lineWidth = isAvail ? 3 : 2; ctx.strokeStyle = isAvail ? '#ffe9a8' : 'rgba(255,255,255,0.4)'; ctx.stroke();
       text(ctx, icons[n.type], x, y + 1, n.type === 'boss' ? 26 : 20, '#fff', 'center');
-      if (isCurrent) { text(ctx, '⛵', x, y - r - 16, 22, '#fff', 'center'); }
+      if (isCurrent) { text(ctx, '⛵', x - r - 22, y + 1, 22, '#fff', 'center'); }
       if (isAvail) {
         zones.push({ x: x - r, y: y - r, w: r * 2, h: r * 2, action: 'node', data: n.id });
         if (mouse && mouse.x > x - r && mouse.x < x + r && mouse.y > y - r && mouse.y < y + r) {
@@ -278,13 +276,13 @@ function drawCombat(ctx, run, zones, mouse) {
   });
   text(ctx, `Giliran ${c.turn} · ${c.kind === 'boss' ? '👑 BOS' : c.kind === 'elite' ? '💀 ELITE' : '⚔️ TEMPUR'}`, W - 40, 92, 18, C.gold, 'right', 'bold');
   // status pemain
-  panel(ctx, 40, 470, 360, 74, C.panel, C.gold);
+  panel(ctx, 40, 470, 430, 74, C.panel, C.gold);
   hpBar(ctx, 56, 486, 240, 20, run.hp, run.maxHp);
   statusLine(ctx, 56, 522, [
     { icon: '🛡️', val: c.block }, { icon: '💪', val: c.str },
     { icon: '💔', val: c.vuln }, { icon: '😖', val: c.weak }, { icon: '☠️', val: c.poison },
   ]);
-  text(ctx, `Deck: ${c.drawPile.length}  ·  Buang: ${c.discardPile.length}`, 310, 522, 12, C.muted, 'left');
+  text(ctx, `Deck ${c.drawPile.length} · Buang ${c.discardPile.length}`, 310, 522, 12, C.muted, 'left');
   // energi
   ctx.beginPath(); ctx.arc(1080, 505, 40, 0, Math.PI * 2);
   ctx.fillStyle = '#1b4f72'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.gold; ctx.stroke();
