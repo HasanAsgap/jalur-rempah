@@ -431,16 +431,16 @@ export function drawCard(ctx, card, x, y, w, h, opts = {}) {
   // woodcut medallion ring so the art box reads as deliberately filled;
   // the icon is scaled up ~40% to fill the ring, over a tinted woodblock
   // background disc with radial hatching
-  const iconR = h * 0.24;
+  const iconR = h * 0.30;
   ctx.beginPath(); ctx.arc(x + w / 2, y + h * 0.42, iconR + 10, 0, Math.PI * 2);
   const tint = ctx.createRadialGradient(x + w / 2, y + h * 0.42, 4, x + w / 2, y + h * 0.42, iconR + 10);
-  tint.addColorStop(0, base.type === 'attack' ? 'rgba(168,60,34,0.16)' : base.type === 'skill' ? 'rgba(31,111,139,0.16)' : 'rgba(107,63,160,0.16)');
+  tint.addColorStop(0, base.cargo ? 'rgba(217,164,65,0.55)' : base.type === 'attack' ? 'rgba(168,60,34,0.45)' : base.type === 'skill' ? 'rgba(31,111,139,0.45)' : 'rgba(107,63,160,0.45)');
   tint.addColorStop(1, 'rgba(43,29,14,0.06)');
   ctx.fillStyle = tint; ctx.fill();
   ctx.strokeStyle = '#d9a441'; ctx.lineWidth = 4; ctx.stroke();
   ctx.beginPath(); ctx.arc(x + w / 2, y + h * 0.42, iconR + 4, 0, Math.PI * 2);
   ctx.strokeStyle = 'rgba(43,29,14,0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
-  drawIcon(ctx, base.icon, x + w / 2, y + h * 0.42, Math.floor(h * 0.42), base.type === 'attack' ? '#a83c22' : base.type === 'skill' ? '#1f6f8b' : '#6b3fa0');
+  drawIcon(ctx, base.icon, x + w / 2, y + h * 0.42, Math.floor(h * 0.52), base.type === 'attack' ? '#a83c22' : base.type === 'skill' ? '#1f6f8b' : '#6b3fa0');
   text(ctx, base.name, x + w / 2, y + h * 0.68, 15, C.ink, 'center', 'bold');
   ctx.font = '13px sans-serif';
   const lines = wrapCardText(ctx, base.text, w - 18);
