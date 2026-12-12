@@ -440,7 +440,7 @@ export function drawCard(ctx, card, x, y, w, h, opts = {}) {
   ctx.strokeStyle = '#d9a441'; ctx.lineWidth = 4; ctx.stroke();
   ctx.beginPath(); ctx.arc(x + w / 2, y + h * 0.42, iconR + 4, 0, Math.PI * 2);
   ctx.strokeStyle = 'rgba(43,29,14,0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.strokeStyle = 'rgba(22,17,13,0.25)'; ctx.lineWidth = 1; for (let i = -4; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x + 14, y + h * 0.42 + i * 9); ctx.lineTo(x + w - 14, y + h * 0.42 + i * 9 - 18); ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(22,17,13,0.14)'; ctx.lineWidth = 1; for (let i = -4; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x + 14, y + h * 0.42 + i * 9); ctx.lineTo(x + w - 14, y + h * 0.42 + i * 9 - 18); ctx.stroke(); }
   drawIcon(ctx, base.icon, x + w / 2, y + h * 0.42, Math.floor(h * 0.52), base.type === 'attack' ? '#a83c22' : base.type === 'skill' ? '#1f6f8b' : '#6b3fa0');
   text(ctx, base.name, x + w / 2, y + h * 0.68, 15, C.ink, 'center', 'bold');
   ctx.font = '13px sans-serif';
