@@ -7,7 +7,7 @@ export const CARDS = [
   // ---- starter (juga di pool) ----
   { id: 'tebas-golok', name: 'Golok Slash', icon: 'sword', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 7 damage. Plunder 2 Ducats.', fx: { dmg: 7, gold: 2 }, up: { dmg: 3, gold: 2 } },
   { id: 'perisai-rotan', name: 'Rattan Shield', icon: 'shield', cost: 1, type: 'skill', rarity: 'common', text: 'Gain 6 Block.', fx: { block: 6 }, up: { block: 3 } },
-  { id: 'serbuk-lada', name: 'Pepper Dust', icon: 'spice', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 4 damage. Apply 2 Poison.', fx: { dmg: 4, poison: 2 }, up: { dmg: 2, poison: 1 } },
+  { id: 'serbuk-lada', cargo: true, name: 'Pepper Dust', icon: 'spice', cost: 1, type: 'attack', rarity: 'common', text: 'CARGO. Deal 4 damage. Apply 2 Poison. Hold to export.', fx: { dmg: 4, poison: 2 }, up: { dmg: 2, poison: 1 } },
   { id: 'doa-pelaut', name: 'Sailor\'s Prayer', icon: 'lotus', cost: 1, type: 'skill', rarity: 'common', text: 'Heal 3. Draw 1 card.', fx: { heal: 3, draw: 1 }, up: { heal: 3, draw: 1 } },
   // ---- common attacks ----
   { id: 'tikam-keris', name: 'Kris Thrust', icon: 'kris', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 8 damage.', fx: { dmg: 8 }, up: { dmg: 3 } },
@@ -36,7 +36,7 @@ export const CARDS = [
   { id: 'koin-keberuntungan', name: 'Lucky Coin', icon: 'coin', cost: 0, type: 'skill', rarity: 'common', text: 'Gain 10 Gold.', fx: { gold: 10 }, up: { gold: 6 } },
   { id: 'doa-syukur', name: 'Thanksgiving', icon: 'lotus', cost: 2, type: 'skill', rarity: 'common', text: 'Heal 10.', fx: { heal: 10 }, up: { heal: 5 } },
   // ---- uncommon attacks ----
-  { id: 'badai-rempah', name: 'Spice Storm', icon: 'chili', cost: 2, type: 'attack', rarity: 'uncommon', text: 'Deal 8 damage to ALL enemies. Apply 2 Poison.', fx: { dmg: 8, aoe: true, poison: 2 }, up: { dmg: 3, poison: 1 } },
+  { id: 'badai-rempah', cargo: true, name: 'Spice Storm', icon: 'chili', cost: 2, type: 'attack', rarity: 'uncommon', text: 'CARGO. Deal 8 damage to ALL enemies. Apply 2 Poison. Hold to export.', fx: { dmg: 8, aoe: true, poison: 2 }, up: { dmg: 3, poison: 1 } },
   { id: 'amuk-kraken', name: 'Kraken Rage', icon: 'kraken', cost: 3, type: 'attack', rarity: 'uncommon', text: 'Deal 18 damage.', fx: { dmg: 18 }, up: { dmg: 6 } },
   { id: 'serangan-kilat', name: 'Lightning Strike', icon: 'bolt', cost: 1, type: 'attack', rarity: 'uncommon', text: 'Deal 6 damage. Gain 1 Wind.', fx: { dmg: 6, energy: 1 }, up: { dmg: 3, energy: 1 } },
   { id: 'hujan-panah', name: 'Arrow Rain', icon: 'bow', cost: 2, type: 'attack', rarity: 'uncommon', text: 'Deal 4 damage, 3 times.', fx: { dmg: 4, hits: 3 }, up: { dmg: 2 } },
@@ -55,7 +55,7 @@ export const CARDS = [
   { id: 'angin-puyuh', name: 'Monsoon Squall', icon: 'storm', cost: 1, type: 'attack', rarity: 'uncommon', text: 'Deal 5 damage to ALL enemies. Gain 5 Block.', fx: { dmg: 5, aoe: true, block: 5 }, up: { dmg: 2, block: 2 } },
   { id: 'jampi-pelindung', name: 'Ward Charm', icon: 'eye', cost: 1, type: 'skill', rarity: 'uncommon', text: 'Gain 8 Block. Heal 4.', fx: { block: 8, heal: 4 }, up: { block: 3, heal: 2 } },
   { id: 'seruan-awak', name: 'Crew Call', icon: 'burst', cost: 0, type: 'skill', rarity: 'uncommon', text: 'Draw 3 cards. Exhaust.', fx: { draw: 3, exhaust: true }, up: { draw: 1 } },
-  { id: 'tukar-rempah', name: 'Spice Trade', icon: 'cycle', cost: 1, type: 'skill', rarity: 'uncommon', text: 'Draw 2 cards. Gain 1 Wind.', fx: { draw: 2, energy: 1 }, up: { draw: 1, energy: 1 } },
+  { id: 'tukar-rempah', cargo: true, name: 'Spice Trade', icon: 'cycle', cost: 1, type: 'skill', rarity: 'uncommon', text: 'CARGO. Draw 2 cards. Gain 1 Wind. Hold to export.', fx: { draw: 2, energy: 1 }, up: { draw: 1, energy: 1 } },
   { id: 'istirahat-sejenak', name: 'Brief Rest', icon: 'moon', cost: 0, type: 'skill', rarity: 'uncommon', text: 'Heal 6. Gain 6 Block.', fx: { heal: 6, block: 6 }, up: { heal: 3, block: 3 } },
   // ---- uncommon powers ----
   { id: 'kompas-ajaib', name: 'Arcane Compass', icon: 'compass', cost: 1, type: 'power', rarity: 'uncommon', text: 'Each turn: Gain 1 Wind.', fx: { power: 'energy', val: 1 }, up: { val: 1 } },
@@ -68,7 +68,7 @@ export const CARDS = [
   { id: 'racun-raja', name: 'King\'s Venom', icon: 'skull', cost: 2, type: 'attack', rarity: 'rare', text: 'Apply 10 Poison.', fx: { poison: 10 }, up: { poison: 4 } },
   { id: 'hantaman-badai', name: 'Tempest Slam', icon: 'storm', cost: 3, type: 'attack', rarity: 'rare', text: 'Deal 20 damage. Apply 3 Vulnerable.', fx: { dmg: 20, vuln: 3 }, up: { dmg: 6, vuln: 1 } },
   // ---- rare skills ----
-  { id: 'pesta-rempah', name: 'Spice Feast', icon: 'star', cost: 2, type: 'skill', rarity: 'rare', text: 'Draw 4 cards. Gain 1 Wind. Heal 5.', fx: { draw: 4, energy: 1, heal: 5 }, up: { draw: 1, heal: 3 } },
+  { id: 'pesta-rempah', cargo: true, name: 'Spice Feast', icon: 'star', cost: 2, type: 'skill', rarity: 'rare', text: 'CARGO. Draw 4 cards. Gain 1 Wind. Heal 5. Hold to export.', fx: { draw: 4, energy: 1, heal: 5 }, up: { draw: 1, heal: 3 } },
   { id: 'perisai-dewa', name: 'Divine Shield', icon: 'shield', cost: 3, type: 'skill', rarity: 'rare', text: 'Gain 22 Block.', fx: { block: 22 }, up: { block: 8 } },
   { id: 'doa-leluhur', name: 'Ancestor\'s Prayer', icon: 'lotus', cost: 2, type: 'skill', rarity: 'rare', text: 'Heal 14. Draw 2 cards.', fx: { heal: 14, draw: 2 }, up: { heal: 5, draw: 1 } },
   // ---- rare powers ----

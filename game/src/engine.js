@@ -233,7 +233,7 @@ function applyCard(run, eff, target) {
   if (fx.spendGold) { run.gold = Math.max(0, run.gold - fx.spendGold); }
   if (fx.str) c.str += fx.str;
   // Wind scaling: +N damage per Wind remaining when the card is played
-  const baseDmg = (fx.dmg || 0) + (fx.dmgPerWind || 0) * c.energy;
+  const baseDmg = (fx.dmg || 0) + ((fx.dmgPerWind || 0) + (fx.dmgPerWind && c.monsoon === 'tailwind' ? 1 : 0)) * c.energy; // Monsoon synergy
   if (fx.dmg || fx.dmgPerWind) {
     const targets = fx.aoe ? c.enemies.filter((e) => e.alive) : (target && target.alive ? [target] : []);
     for (const e of targets) {
@@ -352,10 +352,13 @@ function checkCombatEnd(run) {
   if (!c || c.over) return;
   if (c.enemies.every((e) => !e.alive)) {
     c.over = true; c.won = true;
-    const gold = (c.kind === 'boss' ? 60 : c.kind === 'elite' ? 35 : 15) + Math.floor(run.rng() * 16);
+    const cargoHeld = c.hand.filter((card) => cardById(card.id)?.cargo).length;
+    const cargoBonus = cargoHeld * (run.act === 1 ? 12 : run.act === 2 ? 18 : 25);
+    const gold = (c.kind === 'boss' ? 60 : c.kind === 'elite' ? 35 : 15) + Math.floor(run.rng() * 16) + cargoBonus;
+    run.cargoExport = { held: cargoHeld, bonus: cargoBonus };
     run.gold += gold; run.stats.goldEarned += gold;
     for (const r of relicsWith(run, 'combatEnd')) applyRelic(run, r, 'combatEnd');
-    log(run, `Victory! +${gold} gold.`);
+    log(run, cargoBonus ? `Victory! Spice Export Bonus: +${cargoBonus} Ducats (${cargoHeld} Cargo held).` : `Victory! +${gold} Ducats.`);
     openReward(run, c.kind);
   }
 }

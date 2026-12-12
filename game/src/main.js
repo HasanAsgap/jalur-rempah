@@ -58,8 +58,9 @@ function buildShot(shot) {
     const shieldIdx = run.combat.hand.findIndex((c) => c.id === 'perisai-rotan');
     if (shieldIdx >= 0) playCard(run, shieldIdx, 0);
     run.combat.energy = 1;
-    setHand(run, ['serangan-angin', 'ledakan-racun', 'kompas-ajaib', 'meditasi', 'tikam-keris']);
-    run.combat.drawPile = run.combat.drawPile.slice(0, 2); // Deck 10 = hand 5 + draw 2 + discard 3 played
+    setHand(run, ['serangan-angin', 'ledakan-racun', 'kompas-ajaib', 'serbuk-lada', 'tikam-keris']);
+    run.combat.drawPile = run.combat.drawPile.slice(0, 2);
+    run.combat.discardPile = [{ id: 'tebas-golok', up: false }, { id: 'panah-beracun', up: false }, { id: 'perisai-rotan', up: false }]; // Deck 10 = hand 5 + draw 2 + discard 3
     // floating popup over the Young Pirate (the Golok Slash target), raised
     // ~25px above the mast/intent badge so it never overlaps the sail
     run.floaters = [{ text: '−7 HP  ·  +2 Ducats', x: 441, y: 278, color: '#ffd54f' }]; // anchored to the Young Pirate hull centre (ex 316 + 125, waterline 240 + 0.42*250) so the burst sits ON the target, not up by the HUD
