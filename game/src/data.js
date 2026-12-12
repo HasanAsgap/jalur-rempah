@@ -11,7 +11,7 @@ export const CARDS = [
   { id: 'doa-pelaut', name: 'Sailor\'s Prayer', icon: 'lotus', cost: 1, type: 'skill', rarity: 'common', text: 'Heal 3. Draw 1 card.', fx: { heal: 3, draw: 1 }, up: { heal: 3, draw: 1 } },
   // ---- common attacks ----
   { id: 'tikam-keris', name: 'Kris Thrust', icon: 'kris', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 8 damage.', fx: { dmg: 8 }, up: { dmg: 3 } },
-  { id: 'serangan-angin', name: 'Tailwind Strike', icon: 'wind', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 6 damage + 2 per remaining Wind.', fx: { dmg: 6, dmgPerWind: 2 }, up: { dmg: 2, dmgPerWind: 1 } },
+  { id: 'serangan-angin', name: 'Tailwind Strike', icon: 'wind', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 6 + 3/Wind in Tailwind.', fx: { dmg: 6, dmgPerWind: 2 }, up: { dmg: 2, dmgPerWind: 1 } },
   { id: 'pukul-gada', name: 'Mace Smash', icon: 'hammer', cost: 2, type: 'attack', rarity: 'common', text: 'Deal 12 damage.', fx: { dmg: 12 }, up: { dmg: 4 } },
   { id: 'serangan-ombak', name: 'Wave Strike', icon: 'wave', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 5 damage to ALL enemies.', fx: { dmg: 5, aoe: true }, up: { dmg: 3 } },
   { id: 'panah-beracun', name: 'Venom Arrow', icon: 'bow', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 5 damage. Apply 3 Poison.', fx: { dmg: 5, poison: 3 }, up: { dmg: 2, poison: 2 } },
