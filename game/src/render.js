@@ -1117,16 +1117,6 @@ function drawReward(ctx, run, zones, mouse) {
   ctx.fillStyle = '#ffd54f'; // gold spillover
   for (const [gx, gy, gr] of [[160, 748, 5], [175, 750, 4], [220, 748, 5], [232, 750, 4]]) { ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2); ctx.fill(); }
   ctx.restore();
-  // spice sacks and victory pennants frame the reward as a captured deck
-  for (const [sx, sy, col] of [[90, 610, '#8a5a2a'], [150, 635, '#6b4423'], [1120, 620, '#7a4a1e']]) {
-    ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(sx, sy, 42, 34, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#2b1d0e'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = '#d9a441'; ctx.beginPath(); ctx.ellipse(sx, sy - 24, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
-  }
-  for (const [bx, col] of [[330, '#a83c22'], [950, '#1f6f8b']]) {
-    ctx.strokeStyle = '#d9a441'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(bx, 78); ctx.lineTo(bx, 170); ctx.stroke();
-    ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(bx, 84); ctx.lineTo(bx + 54, 102); ctx.lineTo(bx, 124); ctx.closePath(); ctx.fill();
-  }
   text(ctx, 'VICTORY!', W / 2, 100, 34, C.gold, 'center', 'bold');
   text(ctx, r.kind === 'boss' ? 'Boss down! Pick 1 card, then sail to the next act.' : r.kind === 'elite' ? 'Elite down! Pick 1 card + 1 relic.' : 'Pick 1 card for your deck.', W / 2, 138, 16, C.white, 'center');
   const cw = 170, ch = 232;
@@ -1156,15 +1146,6 @@ function drawReward(ctx, run, zones, mouse) {
 
 function drawShop(ctx, run, zones, mouse) {
   const s = run.shop;
-  // striped market awning + open spice bowls make the port a place, not a panel
-  for (let i = 0; i < 13; i++) {
-    ctx.fillStyle = i % 2 ? 'rgba(168,60,34,0.38)' : 'rgba(243,226,192,0.28)';
-    ctx.beginPath(); ctx.moveTo(330 + i * 48, 62); ctx.lineTo(378 + i * 48, 62); ctx.lineTo(368 + i * 48, 84); ctx.lineTo(340 + i * 48, 84); ctx.closePath(); ctx.fill();
-  }
-  for (const [sx, col] of [[92, '#c0392b'], [150, '#d99b26'], [1130, '#2e7d6b'], [1188, '#7a4a9e']]) {
-    ctx.fillStyle = '#4a2c14'; ctx.beginPath(); ctx.ellipse(sx, 650, 34, 13, 0, 0, Math.PI); ctx.fill();
-    ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(sx, 642, 28, 10, 0, Math.PI, Math.PI * 2); ctx.fill();
-  }
   text(ctx, 'SPICE MARKET — Trading Port', W / 2, 96, 26, C.gold, 'center', 'bold');
   drawIcon(ctx, 'coin', W / 2 - 70, 128, 16, C.gold);
   text(ctx, `Your Ducats: ${run.gold}`, W / 2, 128, 16, C.white, 'center');
