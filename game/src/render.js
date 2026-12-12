@@ -209,7 +209,7 @@ function drawIcon(ctx, key, cx, cy, s, color) {
       // cuff band at the top of the shaft + toe-cap curve so it reads as a boot, not an L
       ctx.beginPath(); ctx.moveTo(-0.45 * u, -0.62 * u); ctx.lineTo(0.15 * u, -0.62 * u);
       ctx.lineWidth = Math.max(2, s * 0.08); ctx.strokeStyle = '#d9a441'; ctx.stroke();
-      // motion slashes + sea-foam spray behind the boot (Breeze Feint in motion)
+      // motion slashes + sea-foam spray behind the boot (Badik Kilat in motion)
       ctx.strokeStyle = '#7fb3d5'; ctx.lineWidth = Math.max(2, s * 0.06); ctx.lineCap = 'round';
       for (const [x1, y1, x2, y2] of [[-0.85, -0.3, -0.6, -0.1], [-0.85, 0.1, -0.55, 0.3], [-0.8, 0.55, -0.5, 0.7]]) {
         ctx.beginPath(); ctx.moveTo(x1 * u, y1 * u); ctx.lineTo(x2 * u, y2 * u); ctx.stroke();
