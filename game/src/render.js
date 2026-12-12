@@ -929,7 +929,7 @@ function drawMap(ctx, run, zones, mouse) {
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fillStyle = isCurrent ? C.gold : typeFill;
       ctx.fill();
-      ctx.lineWidth = isAvail ? 4 : 2; ctx.strokeStyle = isAvail ? '#d9a441' : 'rgba(255,255,255,0.5)'; ctx.stroke();
+      ctx.lineWidth = isCurrent || isAvail ? 4 : 2; ctx.strokeStyle = isCurrent ? '#ffffff' : isAvail ? '#d9a441' : 'rgba(255,255,255,0.5)'; ctx.stroke();
       drawIcon(ctx, icons[n.type], x, y + 1, n.type === 'boss' ? 26 : 20, '#fff');
       if (isCurrent) { drawIcon(ctx, 'boat', x - r - 22, y + 1, 22, '#fff'); }
       if (isAvail) {
