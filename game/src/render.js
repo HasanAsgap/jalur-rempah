@@ -782,6 +782,7 @@ const LOG_SCREEN_LINE = {
   end: 'The voyage ends here.',
 };
 function drawLog(ctx, run) {
+  if (run.screen !== 'combat') return;
   panel(ctx, 16, 66, 300, 88, 'rgba(4,26,36,0.85)', 'rgba(217,164,65,0.5)');
   text(ctx, "CAPTAIN'S LOG", 28, 84, 11, C.gold, 'left', 'bold');
   ctx.font = '12px sans-serif'; ctx.fillStyle = C.muted; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
@@ -833,7 +834,7 @@ function drawMap(ctx, run, zones, mouse) {
     drawIcon(ctx, ic, 340 + i * 105 + 8, 122, 12, '#fff');
     text(ctx, lb, 340 + i * 105 + 18, 122, 13, INK, 'left');
   });
-  text(ctx, 'Click a connected glowing teal island to sail there.', W / 2, 778, 13, INKSOFT, 'center');
+  text(ctx, 'Click a connected island with a gold ring to sail there.', W / 2, 778, 13, INKSOFT, 'center');
   const mapTop = 150, mapBottom = 740, mapLeft = 90, mapRight = 1190;
   const fy = (f) => mapBottom - (f / FLOORS_PER_ACT) * (mapBottom - mapTop);
   // deterministic per-node X jitter (±22px) so routes zig-zag naturally, not a rigid grid
@@ -926,9 +927,9 @@ function drawMap(ctx, run, zones, mouse) {
       ctx.fillStyle = 'rgba(60,40,20,0.25)'; ctx.fill();
       ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(90,60,20,0.6)'; ctx.stroke();
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = isCurrent ? C.gold : isAvail ? '#2e7d6b' : typeFill;
+      ctx.fillStyle = isCurrent ? C.gold : typeFill;
       ctx.fill();
-      ctx.lineWidth = isAvail ? 3 : 2; ctx.strokeStyle = isAvail ? '#ffe9a8' : 'rgba(255,255,255,0.5)'; ctx.stroke();
+      ctx.lineWidth = isAvail ? 4 : 2; ctx.strokeStyle = isAvail ? '#d9a441' : 'rgba(255,255,255,0.5)'; ctx.stroke();
       drawIcon(ctx, icons[n.type], x, y + 1, n.type === 'boss' ? 26 : 20, '#fff');
       if (isCurrent) { drawIcon(ctx, 'boat', x - r - 22, y + 1, 22, '#fff'); }
       if (isAvail) {
@@ -1004,6 +1005,9 @@ function drawCombat(ctx, run, zones, mouse) {
       ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(f.x, f.y + 30, 38, Math.PI * 1.2, Math.PI * 1.6); ctx.stroke();
       ctx.font = 'bold 17px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const fw = ctx.measureText(f.text).width + 24;
+      ctx.fillStyle = 'rgba(4,26,36,0.88)'; ctx.beginPath(); ctx.roundRect(f.x - fw / 2, f.y - 15, fw, 30, 15); ctx.fill();
+      ctx.strokeStyle = 'rgba(217,164,65,0.9)'; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.8)';
       ctx.strokeText(f.text, f.x, f.y);
       ctx.fillStyle = f.color || '#ffd54f';
