@@ -989,7 +989,7 @@ function drawCombat(ctx, run, zones, mouse) {
   panel(ctx, W - 390, 108, 350, 34, 'rgba(4,26,36,0.9)', C.gold);
   drawIcon(ctx, 'wind', W - 366, 125, 18, '#7fd4c1');
   text(ctx, c.monsoon === 'headwind' ? 'MONSOON HEADWIND +4 BLK · NEXT TAILWIND' : 'MONSOON TAILWIND DRAW+1 · NEXT HEADWIND', W - 350, 126, 13, '#ffe9a8', 'left', 'bold');
-  ctx.strokeStyle = c.monsoon === 'headwind' ? 'rgba(127,212,255,0.55)' : 'rgba(255,213,79,0.6)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  ctx.strokeStyle = c.monsoon === 'headwind' ? 'rgba(127,212,255,0.55)' : 'rgba(255,213,79,0.28)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
   for (let i = 0; i < 7; i++) { const wy = 150 + i * 38; ctx.beginPath(); ctx.moveTo(330 + (i % 3) * 90, wy); ctx.quadraticCurveTo(620, wy - 18, 900 - (i % 2) * 120, wy + 4); ctx.stroke(); }
   // floating combat popups (damage / plunder numbers over the target)
   if (run.floaters) {

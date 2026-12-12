@@ -7,7 +7,7 @@ export const CARDS = [
   // ---- starter (juga di pool) ----
   { id: 'tebas-golok', name: 'Golok Slash', icon: 'sword', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 7 damage. Plunder 2 Ducats.', fx: { dmg: 7, gold: 2 }, up: { dmg: 3, gold: 2 } },
   { id: 'perisai-rotan', name: 'Rattan Shield', icon: 'shield', cost: 1, type: 'skill', rarity: 'common', text: 'Gain 6 Block.', fx: { block: 6 }, up: { block: 3 } },
-  { id: 'serbuk-lada', cargo: true, name: 'Pepper Dust', icon: 'spice', cost: 1, type: 'attack', rarity: 'common', text: 'CARGO. Deal 4 damage. Apply 2 Poison. Hold to export.', fx: { dmg: 4, poison: 2 }, up: { dmg: 2, poison: 1 } },
+  { id: 'serbuk-lada', cargo: true, name: 'Pepper Dust', icon: 'spice', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 4. Apply 2 Poison.', fx: { dmg: 4, poison: 2 }, up: { dmg: 2, poison: 1 } },
   { id: 'doa-pelaut', name: 'Sailor\'s Prayer', icon: 'lotus', cost: 1, type: 'skill', rarity: 'common', text: 'Heal 3. Draw 1 card.', fx: { heal: 3, draw: 1 }, up: { heal: 3, draw: 1 } },
   // ---- common attacks ----
   { id: 'tikam-keris', name: 'Kris Thrust', icon: 'kris', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 8 damage.', fx: { dmg: 8 }, up: { dmg: 3 } },
@@ -33,7 +33,7 @@ export const CARDS = [
   { id: 'tahan-napas', name: 'Hold Breath', icon: 'wind', cost: 1, type: 'skill', rarity: 'common', text: 'Gain 9 Block.', fx: { block: 9 }, up: { block: 4 } },
   { id: 'racik-obat', name: 'Brew Remedy', icon: 'flask', cost: 1, type: 'skill', rarity: 'common', text: 'Heal 6.', fx: { heal: 6 }, up: { heal: 4 } },
   { id: 'layar-terkembang', name: 'Full Sail', icon: 'boat', cost: 1, type: 'skill', rarity: 'common', text: 'Gain 5 Block. Draw 1 card.', fx: { block: 5, draw: 1 }, up: { block: 3, draw: 1 } },
-  { id: 'koin-keberuntungan', name: 'Lucky Coin', icon: 'coin', cost: 0, type: 'skill', rarity: 'common', text: 'Gain 10 Gold.', fx: { gold: 10 }, up: { gold: 6 } },
+  { id: 'koin-keberuntungan', name: 'Lucky Coin', icon: 'coin', cost: 0, type: 'skill', rarity: 'common', text: 'Gain 10 Ducats.', fx: { gold: 10 }, up: { gold: 6 } },
   { id: 'doa-syukur', name: 'Thanksgiving', icon: 'lotus', cost: 2, type: 'skill', rarity: 'common', text: 'Heal 10.', fx: { heal: 10 }, up: { heal: 5 } },
   // ---- uncommon attacks ----
   { id: 'badai-rempah', cargo: true, name: 'Spice Storm', icon: 'chili', cost: 2, type: 'attack', rarity: 'uncommon', text: 'CARGO. Deal 8 damage to ALL enemies. Apply 2 Poison. Hold to export.', fx: { dmg: 8, aoe: true, poison: 2 }, up: { dmg: 3, poison: 1 } },
@@ -51,7 +51,7 @@ export const CARDS = [
   { id: 'perisai-baja', name: 'Steel Shield', icon: 'shield', cost: 2, type: 'skill', rarity: 'uncommon', text: 'Gain 14 Block.', fx: { block: 14 }, up: { block: 5 } },
   { id: 'ramuan-kuat', name: 'Might Potion', icon: 'burst', cost: 1, type: 'skill', rarity: 'uncommon', text: 'Gain 2 Strength.', fx: { str: 2 }, up: { str: 1 } },
   { id: 'racun-mematikan', name: 'Deadly Venom', icon: 'skull', cost: 2, type: 'skill', rarity: 'uncommon', text: 'Apply 6 Poison. Apply 1 Vulnerable.', fx: { poison: 6, vuln: 1 }, up: { poison: 3, vuln: 1 } },
-  { id: 'peta-harta', name: 'Treasure Map', icon: 'map', cost: 1, type: 'skill', rarity: 'uncommon', text: 'Gain 25 Gold. Draw 2 cards.', fx: { gold: 25, draw: 2 }, up: { gold: 10, draw: 1 } },
+  { id: 'peta-harta', name: 'Treasure Map', icon: 'map', cost: 1, type: 'skill', rarity: 'uncommon', text: 'Gain 25 Ducats. Draw 2 cards.', fx: { gold: 25, draw: 2 }, up: { gold: 10, draw: 1 } },
   { id: 'angin-puyuh', name: 'Monsoon Squall', icon: 'storm', cost: 1, type: 'attack', rarity: 'uncommon', text: 'Deal 5 damage to ALL enemies. Gain 5 Block.', fx: { dmg: 5, aoe: true, block: 5 }, up: { dmg: 2, block: 2 } },
   { id: 'jampi-pelindung', name: 'Ward Charm', icon: 'eye', cost: 1, type: 'skill', rarity: 'uncommon', text: 'Gain 8 Block. Heal 4.', fx: { block: 8, heal: 4 }, up: { block: 3, heal: 2 } },
   { id: 'seruan-awak', name: 'Crew Call', icon: 'burst', cost: 0, type: 'skill', rarity: 'uncommon', text: 'Draw 3 cards. Exhaust.', fx: { draw: 3, exhaust: true }, up: { draw: 1 } },
@@ -90,10 +90,10 @@ export const STARTER_DECK = [
 export const RELICS = [
   { id: 'kompas-kuningan', name: 'Brass Compass', icon: 'compass', rarity: 'common', text: 'At combat start: Gain 1 Wind on the first turn.', hook: 'combatStart', kind: 'energy', val: 1 },
   { id: 'jimat-ibu', name: 'Mother\'s Charm', icon: 'lotus', rarity: 'common', text: 'After combat: heal 6.', hook: 'combatEnd', kind: 'heal', val: 6 },
-  { id: 'kantong-emas', name: 'Gold Pouch', icon: 'coin', rarity: 'common', text: 'At the start of the run: gain 50 Gold.', hook: 'goldStart', kind: 'gold', val: 50 },
+  { id: 'kantong-emas', name: 'Gold Pouch', icon: 'coin', rarity: 'common', text: 'At the start of the run: gain 50 Ducats.', hook: 'goldStart', kind: 'gold', val: 50 },
   { id: 'gelang-mutiara', name: 'Pearl Bracelet', icon: 'ring', rarity: 'common', text: 'At the start of each turn: Gain 2 Block.', hook: 'turnStart', kind: 'block', val: 2 },
   { id: 'keris-pusaka', name: 'Heirloom Kris', icon: 'dagger', rarity: 'common', text: 'At combat start: Gain 1 Strength.', hook: 'combatStart', kind: 'str', val: 1 },
-  { id: 'topi-pelaut', name: 'Sailor\'s Hat', icon: 'hat', rarity: 'common', text: 'Whenever you kill an enemy: gain 8 Gold.', hook: 'kill', kind: 'gold', val: 8 },
+  { id: 'topi-pelaut', name: 'Sailor\'s Hat', icon: 'hat', rarity: 'common', text: 'Whenever you kill an enemy: gain 8 Ducats.', hook: 'kill', kind: 'gold', val: 8 },
   { id: 'botol-jamu', name: 'Tonic Flask', icon: 'bottle', rarity: 'common', text: 'Rest heals 8 more.', hook: 'rest', kind: 'heal', val: 8 },
   { id: 'kain-tenun', name: 'Woven Cloth', icon: 'gem', rarity: 'common', text: 'Shop prices 15% cheaper.', hook: 'shop', kind: 'discount', val: 15 },
   { id: 'cincin-badai', name: 'Storm Ring', icon: 'ring', rarity: 'uncommon', text: 'At the start of each turn: Gain 1 Wind if your hand is empty.', hook: 'turnStart', kind: 'energyEmpty', val: 1 },
@@ -108,10 +108,10 @@ export const RELICS = [
   { id: 'hati-kraken', name: 'Kraken Heart', icon: 'kraken', rarity: 'rare', text: 'At the start of each turn: heal 1.', hook: 'turnStart', kind: 'heal', val: 1 },
   { id: 'pedang-samudra', name: 'Ocean Blade', icon: 'sword', rarity: 'rare', text: 'At combat start: Gain 3 Strength.', hook: 'combatStart', kind: 'str', val: 3 },
   { id: 'perisai-dewa-relic', name: 'Ancient Divine Shield', icon: 'shield', rarity: 'rare', text: 'At combat start: Gain 12 Block.', hook: 'combatStart', kind: 'block', val: 12 },
-  { id: 'koin-hantu', name: 'Ghost Coin', icon: 'coin', rarity: 'rare', text: 'Whenever you kill an enemy: gain 15 Gold.', hook: 'kill', kind: 'gold', val: 15 },
+  { id: 'koin-hantu', name: 'Ghost Coin', icon: 'coin', rarity: 'rare', text: 'Whenever you kill an enemy: gain 15 Ducats.', hook: 'kill', kind: 'gold', val: 15 },
   { id: 'bintang-pemandu', name: 'Guiding Star', icon: 'star', rarity: 'rare', text: 'At the start of each turn: Gain 1 Wind.', hook: 'turnStart', kind: 'energy', val: 1 },
   { id: 'gigi-naga', name: 'Dragon Fang', icon: 'flame', rarity: 'rare', text: 'At the end of your turn: Deal 3 damage to all enemies.', hook: 'turnEnd', kind: 'dmgAll', val: 3 },
-  { id: 'tas-rempah', name: 'Magic Spice Bag', icon: 'gem', rarity: 'rare', text: 'After combat: gain 20 Gold.', hook: 'combatEnd', kind: 'gold', val: 20 },
+  { id: 'tas-rempah', name: 'Magic Spice Bag', icon: 'gem', rarity: 'rare', text: 'After combat: gain 20 Ducats.', hook: 'combatEnd', kind: 'gold', val: 20 },
 ];
 
 // ---- Musuh: moves: atk {d, hits?} | block {b} | vuln {d,v} | weak {d,w} | poison {d,p} | str {s} | heal {h} ----
