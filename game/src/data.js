@@ -52,7 +52,7 @@ export const CARDS = [
   { id: 'ramuan-kuat', name: 'Might Potion', icon: 'burst', cost: 1, type: 'skill', rarity: 'uncommon', text: 'Gain 2 Strength.', fx: { str: 2 }, up: { str: 1 } },
   { id: 'racun-mematikan', name: 'Deadly Venom', icon: 'skull', cost: 2, type: 'skill', rarity: 'uncommon', text: 'Apply 6 Poison. Apply 1 Vulnerable.', fx: { poison: 6, vuln: 1 }, up: { poison: 3, vuln: 1 } },
   { id: 'peta-harta', name: 'Treasure Map', icon: 'map', cost: 1, type: 'skill', rarity: 'uncommon', text: 'Gain 25 Gold. Draw 2 cards.', fx: { gold: 25, draw: 2 }, up: { gold: 10, draw: 1 } },
-  { id: 'angin-puyuh', name: 'Whirlwind', icon: 'storm', cost: 1, type: 'attack', rarity: 'uncommon', text: 'Deal 5 damage to ALL enemies. Gain 5 Block.', fx: { dmg: 5, aoe: true, block: 5 }, up: { dmg: 2, block: 2 } },
+  { id: 'angin-puyuh', name: 'Monsoon Squall', icon: 'storm', cost: 1, type: 'attack', rarity: 'uncommon', text: 'Deal 5 damage to ALL enemies. Gain 5 Block.', fx: { dmg: 5, aoe: true, block: 5 }, up: { dmg: 2, block: 2 } },
   { id: 'jampi-pelindung', name: 'Ward Charm', icon: 'eye', cost: 1, type: 'skill', rarity: 'uncommon', text: 'Gain 8 Block. Heal 4.', fx: { block: 8, heal: 4 }, up: { block: 3, heal: 2 } },
   { id: 'seruan-awak', name: 'Crew Call', icon: 'burst', cost: 0, type: 'skill', rarity: 'uncommon', text: 'Draw 3 cards. Exhaust.', fx: { draw: 3, exhaust: true }, up: { draw: 1 } },
   { id: 'tukar-rempah', name: 'Spice Trade', icon: 'cycle', cost: 1, type: 'skill', rarity: 'uncommon', text: 'Draw 2 cards. Gain 1 Wind.', fx: { draw: 2, energy: 1 }, up: { draw: 1, energy: 1 } },
@@ -223,7 +223,7 @@ export const EVENTS = [
     ] },
   { id: 'teluk-penyelundup', title: "Smuggler's Cove", icon: 'mask', text: 'A smuggler offers black-market spice at a steep price.',
     options: [
-      { label: 'Buy 60 gold (gain a relic)', need: { gold: 60 }, effect: { gold: -60, relic: 'random' } },
+      { label: 'Pay 60 Ducats (gain a relic)', need: { gold: 60 }, effect: { gold: -60, relic: 'random' } },
       { label: 'Refuse (heal 8)', effect: { heal: 8 } },
     ] },
 ];
