@@ -448,7 +448,7 @@ export function drawCard(ctx, card, x, y, w, h, opts = {}) {
   let ty = y + h * 0.76;
   ctx.fillStyle = '#4a3520'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const ln of lines) { ctx.fillText(ln, x + w / 2, ty); ty += 16; }
-  if (base.cargo) { panel(ctx, x + 8, y + h - 30, w - 16, 22, '#7a3b12', '#ffd54f'); text(ctx, 'HOLD +12d', x + w / 2, y + h - 18, 10, '#ffe9a8', 'center', 'bold'); }
+  if (base.cargo) { panel(ctx, x + 8, y + h - 30, w - 16, 22, '#7a3b12', '#ffd54f'); text(ctx, 'SEALED +12d', x + w / 2, y + h - 18, 10, '#ffe9a8', 'center', 'bold'); }
   if (opts.price !== undefined) {
     panel(ctx, x + w / 2 - 42, y + h - 6, 84, 26, '#3a2a12', C.gold);
     drawIcon(ctx, 'coin', x + w / 2 - 24, y + h + 7, 14, C.gold);
@@ -1271,7 +1271,7 @@ function drawDeckOverlay(ctx, run, zones, mouse, mode) {
 function drawEnd(ctx, run, zones, win) {
   panel(ctx, W / 2 - 340, 170, 680, 400, C.panel, C.gold);
   text(ctx, win ? 'VICTORY!' : 'RUN OVER', W / 2, 230, 40, win ? C.gold : C.hp, 'center', 'bold');
-  text(ctx, win ? 'The Cursed Spice King has fallen. The spice route is yours!' : 'Your ship sank in the middle of the ocean. Try again, captain.', W / 2, 280, 16, C.white, 'center');
+  text(ctx, win ? 'The SANG NAGA BANDA API has fallen. The spice route is yours!' : 'Your ship sank in the middle of the ocean. Try again, captain.', W / 2, 280, 16, C.white, 'center');
   const s = run.stats;
   const rows = [
     ['Act reached', `${run.act} / 3`], ['Rooms cleared', `${s.rooms}`],
