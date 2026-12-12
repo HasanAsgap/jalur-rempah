@@ -824,7 +824,7 @@ function drawTitle(ctx, run, zones) {
   text(ctx, 'CODEX · Wind · Poison · Cargo/Ducat · Hull/Defense', W / 2, 438, 13, '#ffe9a8', 'center', 'bold');
   button(ctx, zones, W / 2 - 140, 480, 280, 58, 'SET SAIL', 'start', null, { fill: C.red, size: 20 });
   text(ctx, 'CODEX 64 Cards • 24 Relics • 27 Enemies • 108 Islands • 3 Acts', W / 2, 570, 14, C.muted, 'center');
-  text(ctx, 'Monsoon Cycle • Hold Cargo for Ducats • Spend Ducats Mid-Combat', W / 2, 596, 14, C.muted, 'center');
+  text(ctx, 'BURN YOUR SPICES OR KEEP THEM SEALED', W / 2, 596, 14, C.muted, 'center');
 }
 
 function drawMap(ctx, run, zones, mouse) {
