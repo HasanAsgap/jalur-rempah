@@ -24,7 +24,7 @@ export function newRun(seed) {
   const rng = mulberry32(seed);
   const run = {
     seed, rng, screen: 'title', act: 1, floor: 0,
-    hp: 80, maxHp: 80, gold: 99,
+    hp: 80, maxHp: 80, gold: 99, provisions: 2,
     deck: STARTER_DECK.map((id) => ({ id, up: false })),
     relics: [], powers: [],
     map: null, node: null, path: [],
@@ -114,7 +114,7 @@ export function enterNode(run, id) {
   else if (node.type === 'treasure') {
     const g = 30 + Math.floor(run.rng() * 30);
     run.gold += g; run.stats.goldEarned += g;
-    log(run, `Peti harta: +${g} emas.`);
+    log(run, `Treasure chest: +${g} gold.`);
     run.screen = 'map';
   }
   return true;
@@ -152,11 +152,12 @@ export function startCombat(run, kind) {
     target: 0, over: false, won: false, phase: 'player',
   };
   run.powers = [];
+  run.combatGold = 0; // Ducats plundered in this combat (shown as a badge)
   run.screen = 'combat';
   for (const r of relicsWith(run, 'combatStart')) applyRelic(run, r, 'combatStart');
   for (const e of enemies) e.intent = pick(run.rng, e.moves);
   drawCards(run, 5);
-  log(run, `Tempur dimulai: ${enemies.map((e) => e.name).join(', ')}.`);
+  log(run, `Combat begins: ${enemies.map((e) => e.name).join(', ')}.`);
 }
 
 function applyRelic(run, relic, hook) {
@@ -202,6 +203,7 @@ export function playCard(run, handIndex, targetIndex) {
   if (!card) return false;
   const eff = effectiveCard(card);
   if (eff.cost > c.energy) return false;
+  if (eff.fx.spendGold && run.gold < eff.fx.spendGold) return false; // cannot afford the Ducat price
   const target = c.enemies[targetIndex ?? c.target] ?? c.enemies.find((e) => e.alive);
   c.energy -= eff.cost;
   c.hand.splice(handIndex, 1);
@@ -215,7 +217,7 @@ export function playCard(run, handIndex, targetIndex) {
     else if (eff.fx.power === 'poisonStart') for (const e of c.enemies) if (e.alive) e.poison += eff.fx.val;
     else run.powers.push({ power: eff.fx.power, val: eff.fx.val });
   }
-  log(run, `${eff.name} dimainkan.`);
+  log(run, `${eff.name} played.`);
   checkCombatEnd(run);
   return true;
 }
@@ -227,13 +229,16 @@ function applyCard(run, eff, target) {
   if (fx.draw) drawCards(run, fx.draw);
   if (fx.block) c.block += fx.block;
   if (fx.heal) run.hp = Math.min(run.maxHp, run.hp + fx.heal);
-  if (fx.gold) { run.gold += fx.gold; run.stats.goldEarned += fx.gold; }
+  if (fx.gold) { run.gold += fx.gold; run.stats.goldEarned += fx.gold; run.combatGold = (run.combatGold || 0) + fx.gold; }
+  if (fx.spendGold) { run.gold = Math.max(0, run.gold - fx.spendGold); }
   if (fx.str) c.str += fx.str;
-  if (fx.dmg) {
+  // Wind scaling: +N damage per Wind remaining when the card is played
+  const baseDmg = (fx.dmg || 0) + (fx.dmgPerWind || 0) * c.energy;
+  if (fx.dmg || fx.dmgPerWind) {
     const targets = fx.aoe ? c.enemies.filter((e) => e.alive) : (target && target.alive ? [target] : []);
     for (const e of targets) {
       const hits = fx.hits || 1;
-      for (let h = 0; h < hits; h++) damageEnemy(run, e, fx.dmg);
+      for (let h = 0; h < hits; h++) damageEnemy(run, e, baseDmg);
       if (fx.vuln) e.vuln += fx.vuln;
       if (fx.weak) e.weak += fx.weak;
       if (fx.poison) e.poison += fx.poison;
@@ -245,6 +250,11 @@ function applyCard(run, eff, target) {
       if (fx.weak) e.weak += fx.weak;
       if (fx.poison) e.poison += fx.poison;
     }
+  }
+  // Poison burst: trigger the target's Poison stacks as immediate damage
+  if (fx.poisonBurst) {
+    const targets = fx.aoe ? c.enemies.filter((e) => e.alive) : (target && target.alive ? [target] : []);
+    for (const e of targets) if (e.poison > 0) damageEnemy(run, e, e.poison);
   }
 }
 
@@ -263,7 +273,7 @@ export function damageEnemy(run, e, amount, ignoreBlock) {
     e.alive = false; e.hp = 0;
     run.stats.kills++;
     for (const r of relicsWith(run, 'kill')) applyRelic(run, r, 'kill');
-    log(run, `${e.name} tumbang!`);
+    log(run, `${e.name} defeated!`);
   }
 }
 
@@ -342,7 +352,7 @@ function checkCombatEnd(run) {
     const gold = (c.kind === 'boss' ? 60 : c.kind === 'elite' ? 35 : 15) + Math.floor(run.rng() * 16);
     run.gold += gold; run.stats.goldEarned += gold;
     for (const r of relicsWith(run, 'combatEnd')) applyRelic(run, r, 'combatEnd');
-    log(run, `Menang! +${gold} emas.`);
+    log(run, `Victory! +${gold} gold.`);
     openReward(run, c.kind);
   }
 }
@@ -383,14 +393,14 @@ export function pickRewardCard(run, cardId) {
   if (!run.reward || run.reward.picked) return false;
   run.reward.picked = true;
   run.deck.push({ id: cardId, up: false });
-  if (run.reward.relic) { gainRelic(run, run.reward.relic.id); log(run, `Relic didapat: ${run.reward.relic.name}.`); }
+  if (run.reward.relic) { gainRelic(run, run.reward.relic.id); log(run, `Relic gained: ${run.reward.relic.name}.`); }
   finishReward(run);
   return true;
 }
 
 export function skipReward(run) {
   if (!run.reward) return;
-  if (run.reward.relic) { gainRelic(run, run.reward.relic.id); log(run, `Relic didapat: ${run.reward.relic.name}.`); }
+  if (run.reward.relic) { gainRelic(run, run.reward.relic.id); log(run, `Relic gained: ${run.reward.relic.name}.`); }
   finishReward(run);
 }
 
@@ -402,7 +412,7 @@ function finishReward(run) {
     run.act++;
     run.maxHp += 6; run.hp = Math.min(run.maxHp, run.hp + Math.floor(run.maxHp * 0.4));
     run.map = genMap(run.rng, run.act);
-    log(run, `Babak ${run.act}: ${ACTS[run.act - 1].name}. Darah maks +6.`);
+    log(run, `Act ${run.act}: ${ACTS[run.act - 1].name}. Max HP +6.`);
   }
   run.screen = 'map';
 }
@@ -416,7 +426,7 @@ export function openShop(run) {
   }));
   const owned = new Set(run.relics);
   const relicPool = RELICS.filter((r) => !owned.has(r.id));
-  const shopRelics = shuffle(run.rng, relicPool).slice(0, 2).map((r) => ({ ...r, price: price(150) }));
+  const shopRelics = shuffle(run.rng, relicPool).slice(0, 2).map((r) => ({ ...r, price: price(r.rarity === 'common' ? 100 : r.rarity === 'uncommon' ? 150 : 200) }));
   run.shop = { cards, relics: shopRelics, removePrice: price(75), bought: new Set() };
   run.screen = 'shop';
 }
@@ -429,7 +439,7 @@ export function buyShopCard(run, idx) {
   run.gold -= item.price;
   run.deck.push({ id: item.id, up: false });
   s.bought.add(`c${idx}`);
-  log(run, `Membeli ${item.name} (${item.price} emas).`);
+  log(run, `Bought ${item.name} (${item.price} gold).`);
   return true;
 }
 
@@ -441,7 +451,7 @@ export function buyShopRelic(run, idx) {
   run.gold -= item.price;
   gainRelic(run, item.id);
   s.bought.add(`r${idx}`);
-  log(run, `Membeli relic ${item.name} (${item.price} emas).`);
+  log(run, `Bought relic ${item.name} (${item.price} gold).`);
   return true;
 }
 
@@ -452,7 +462,7 @@ export function buyRemoveCard(run, deckIdx) {
   run.gold -= s.removePrice;
   const removed = run.deck.splice(deckIdx, 1)[0];
   s.bought.add('remove');
-  log(run, `Menghapus ${cardById(removed.id).name} dari deck.`);
+  log(run, `Removed ${cardById(removed.id).name} from deck.`);
   return true;
 }
 
@@ -463,7 +473,7 @@ export function restHeal(run) {
   for (const r of relicsWith(run, 'rest')) if (r.kind === 'heal') amount += r.val;
   run.hp = Math.min(run.maxHp, run.hp + amount);
   run.rest.used = true;
-  log(run, `Istirahat: pulih ${amount}.`);
+  log(run, `Rest: healed ${amount}.`);
   return true;
 }
 
@@ -473,7 +483,7 @@ export function restUpgrade(run, deckIdx) {
   if (!card || card.up) return false;
   card.up = true;
   run.rest.used = true;
-  log(run, `${cardById(card.id).name} ditingkatkan!`);
+  log(run, `${cardById(card.id).name} upgraded!`);
   return true;
 }
 
@@ -505,6 +515,15 @@ export function chooseEvent(run, optIdx) {
   ev.done = true;
   log(run, `Event: ${ev.def.title} — ${opt.label}.`);
   run.screen = 'map';
+  return true;
+}
+
+export function useProvision(run) {
+  if (!run.combat || run.combat.over || !(run.provisions > 0) || run.hp >= run.maxHp) return false;
+  run.provisions--;
+  const healed = Math.min(10, run.maxHp - run.hp);
+  run.hp += healed;
+  log(run, `Provision used: healed ${healed}.`);
   return true;
 }
 
