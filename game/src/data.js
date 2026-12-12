@@ -80,9 +80,9 @@ export const CARDS = [
 ];
 
 export const STARTER_DECK = [
-  'tebas-golok', 'tebas-golok', 'tebas-golok', 'tebas-golok',
+  'tebas-golok', 'tebas-golok', 'tebas-golok', 'serangan-angin',
   'perisai-rotan', 'perisai-rotan', 'perisai-rotan',
-  'serbuk-lada', 'serbuk-lada', 'doa-pelaut',
+  'serbuk-lada', 'serbuk-lada', 'tukar-rempah',
 ];
 
 // ---- Relics: hook = kapan aktif; kind = apa yang terjadi ----
