@@ -68,7 +68,7 @@ export const CARDS = [
   { id: 'racun-raja', name: 'King\'s Venom', icon: 'skull', cost: 2, type: 'attack', rarity: 'rare', text: 'Apply 10 Poison.', fx: { poison: 10 }, up: { poison: 4 } },
   { id: 'hantaman-badai', name: 'Tempest Slam', icon: 'storm', cost: 3, type: 'attack', rarity: 'rare', text: 'Deal 20 damage. Apply 3 Vulnerable.', fx: { dmg: 20, vuln: 3 }, up: { dmg: 6, vuln: 1 } },
   // ---- rare skills ----
-  { id: 'pesta-rempah', cargo: true, name: 'Spice Feast', icon: 'coin', cost: 2, type: 'skill', rarity: 'rare', text: 'CARGO. Draw 4 cards. Gain 1 Wind. Heal 5. Hold to export.', fx: { draw: 4, energy: 1, heal: 5 }, up: { draw: 1, heal: 3 } },
+  { id: 'pesta-rempah', cargo: true, name: 'Spice Feast', icon: 'coin', cost: 2, type: 'skill', rarity: 'rare', text: 'Draw 4. +1 Wind. Heal 5.', fx: { draw: 4, energy: 1, heal: 5 }, up: { draw: 1, heal: 3 } },
   { id: 'perisai-dewa', name: 'Perisai Majapahit', icon: 'shield', cost: 3, type: 'skill', rarity: 'rare', text: 'Gain 22 Block.', fx: { block: 22 }, up: { block: 8 } },
   { id: 'doa-leluhur', name: 'Ancestor\'s Prayer', icon: 'lotus', cost: 2, type: 'skill', rarity: 'rare', text: 'Heal 14. Draw 2 cards.', fx: { heal: 14, draw: 2 }, up: { heal: 5, draw: 1 } },
   // ---- rare powers ----
