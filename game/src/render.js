@@ -866,9 +866,9 @@ function drawMap(ctx, run, zones, mouse) {
   };
   const lands = [
     { name: 'SUMATRA', cx: 560, cy: 240, pts: jag(560, 240, 130, 70, 11) },
-    { name: 'BANDA', cx: 850, cy: 270, pts: jag(850, 270, 150, 60, 23) }, // shifted right so the right-hand node lane anchors onto the island
+    { name: 'RIAU', cx: 850, cy: 270, pts: jag(850, 270, 150, 60, 23) }, // shifted right so the right-hand node lane anchors onto the island
     { name: 'MALACCA', cx: 620, cy: 440, pts: jag(620, 440, 140, 65, 37) },
-    { name: 'TERNATE', cx: 850, cy: 560, pts: jag(850, 560, 150, 60, 51) }, // shifted right so the right-hand node lane anchors onto the island
+    { name: 'BANGKA', cx: 850, cy: 560, pts: jag(850, 560, 150, 60, 51) }, // shifted right so the right-hand node lane anchors onto the island
     { name: 'JAVA', cx: 580, cy: 660, pts: jag(580, 660, 150, 60, 67) },
   ];
   ctx.font = 'bold 15px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
