@@ -445,6 +445,7 @@ export function drawCard(ctx, card, x, y, w, h, opts = {}) {
   let ty = y + h * 0.76;
   ctx.fillStyle = '#4a3520'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const ln of lines) { ctx.fillText(ln, x + w / 2, ty); ty += 16; }
+  if (base.cargo) { panel(ctx, x + 8, y + h - 30, w - 16, 22, '#7a3b12', '#ffd54f'); text(ctx, 'CARGO · HOLD +DUCATS', x + w / 2, y + h - 18, 10, '#ffe9a8', 'center', 'bold'); }
   if (opts.price !== undefined) {
     panel(ctx, x + w / 2 - 42, y + h - 6, 84, 26, '#3a2a12', C.gold);
     drawIcon(ctx, 'coin', x + w / 2 - 24, y + h + 7, 14, C.gold);
@@ -986,6 +987,8 @@ function drawCombat(ctx, run, zones, mouse) {
   panel(ctx, W - 330, 108, 290, 34, 'rgba(4,26,36,0.9)', C.gold);
   drawIcon(ctx, 'wind', W - 306, 125, 18, '#7fd4c1');
   text(ctx, c.monsoon === 'headwind' ? 'MONSOON HEADWIND · +4 BLOCK' : 'MONSOON TAILWIND · DRAW +1', W - 290, 126, 13, '#ffe9a8', 'left', 'bold');
+  ctx.strokeStyle = c.monsoon === 'headwind' ? 'rgba(127,212,255,0.55)' : 'rgba(255,213,79,0.6)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  for (let i = 0; i < 7; i++) { const wy = 150 + i * 38; ctx.beginPath(); ctx.moveTo(330 + (i % 3) * 90, wy); ctx.quadraticCurveTo(620, wy - 18, 900 - (i % 2) * 120, wy + 4); ctx.stroke(); }
   // floating combat popups (damage / plunder numbers over the target)
   if (run.floaters) {
     for (const f of run.floaters) {
@@ -1326,5 +1329,11 @@ export function render(ctx, run, zones, mouse, overlay) {
   else if (run.screen === 'victory') drawEnd(ctx, run, zones, true);
   else if (run.screen === 'defeat') drawEnd(ctx, run, zones, false);
   if (overlay) drawDeckOverlay(ctx, run, zones, mouse, overlay.mode);
+  // woodblock grain + vignette: flat vector becomes printed maritime chart
+  ctx.fillStyle = 'rgba(255,240,200,0.05)';
+  for (let i = 0; i < 900; i++) { const gx = (i * 613) % W, gy = (i * 389) % H; ctx.fillRect(gx, gy, 2, 1); }
+  const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.85);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.28)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
   drawBorder(ctx);
 }
