@@ -823,7 +823,7 @@ function drawTitle(ctx, run, zones) {
   text(ctx, '3 acts · 39 floors · 108 islands  ·  3 Wind per turn', W / 2, 412, 18, '#fff', 'center', 'bold');
   text(ctx, 'CODEX · Wind · Poison · Cargo/Ducat · Hull/Defense', W / 2, 438, 13, '#ffe9a8', 'center', 'bold');
   button(ctx, zones, W / 2 - 140, 480, 280, 58, 'SET SAIL', 'start', null, { fill: C.red, size: 20 });
-  text(ctx, 'Click a card to play it · Space = end turn · D = view deck', W / 2, 570, 14, C.muted, 'center');
+  text(ctx, 'CODEX 64 Cards • 24 Relics • 27 Enemies • 108 Islands • 3 Acts', W / 2, 570, 14, C.muted, 'center');
   text(ctx, 'Defeat the boss of each act. Lose if your HP runs out. Win when the Cursed Spice King falls.', W / 2, 596, 14, C.muted, 'center');
 }
 
