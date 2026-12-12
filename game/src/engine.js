@@ -149,15 +149,15 @@ export function startCombat(run, kind) {
     hand: [], drawPile: shuffle(run.rng, run.deck.map((c) => ({ ...c }))),
     discardPile: [], exhaustPile: [],
     block: 0, str: 0, vuln: 0, weak: 0, poison: 0, thorns: 0,
-    target: 0, over: false, won: false, phase: 'player',
+    target: 0, over: false, won: false, phase: 'player', monsoon: 'tailwind',
   };
   run.powers = [];
   run.combatGold = 0; // Ducats plundered in this combat (shown as a badge)
   run.screen = 'combat';
   for (const r of relicsWith(run, 'combatStart')) applyRelic(run, r, 'combatStart');
   for (const e of enemies) e.intent = pick(run.rng, e.moves);
-  drawCards(run, 5);
-  log(run, `Combat begins: ${enemies.map((e) => e.name).join(', ')}.`);
+  drawCards(run, 6); // Monsoon Tailwind: +1 draw while the wind favours you
+  log(run, `Monsoon Tailwind: draw +1. Combat begins: ${enemies.map((e) => e.name).join(', ')}.`);
 }
 
 function applyRelic(run, relic, hook) {
@@ -327,6 +327,9 @@ function startPlayerTurn(run) {
   c.block = 0;
   for (const e of c.enemies) if (e.alive) e.block = 0;
   c.energy = c.maxEnergy;
+  c.monsoon = Math.floor((c.turn - 1) / 2) % 2 === 0 ? 'tailwind' : 'headwind';
+  if (c.monsoon === 'headwind') c.block += 4; // brace against the headwind
+  log(run, c.monsoon === 'tailwind' ? 'Monsoon Tailwind: draw +1.' : 'Monsoon Headwind: +4 Block.');
   // Power aktif (hanya yang berulang tiap giliran; str/poisonStart sudah sekali saat dimainkan).
   for (const p of run.powers) {
     if (p.power === 'energy') c.energy += p.val;
@@ -336,7 +339,7 @@ function startPlayerTurn(run) {
   for (const r of relicsWith(run, 'turnStart')) applyRelic(run, r, 'turnStart');
   c.discardPile.push(...c.hand);
   c.hand = [];
-  let draw = 5;
+  let draw = c.monsoon === 'tailwind' ? 6 : 5;
   for (const p of run.powers) if (p.power === 'drawTurn') draw += p.val;
   drawCards(run, draw);
   for (const e of c.enemies) if (e.alive) e.intent = pick(run.rng, e.moves);

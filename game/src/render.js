@@ -983,6 +983,9 @@ function drawCombat(ctx, run, zones, mouse) {
     ex += es + gap;
   });
   text(ctx, `Turn ${c.turn} · ${c.kind === 'boss' ? 'BOSS' : c.kind === 'elite' ? 'ELITE' : 'BATTLE'} · Floor ${run.floor + 1}/13`, W - 40, 92, 18, C.gold, 'right', 'bold');
+  panel(ctx, W - 330, 108, 290, 34, 'rgba(4,26,36,0.9)', C.gold);
+  drawIcon(ctx, 'wind', W - 306, 125, 18, '#7fd4c1');
+  text(ctx, c.monsoon === 'headwind' ? 'MONSOON HEADWIND · +4 BLOCK' : 'MONSOON TAILWIND · DRAW +1', W - 290, 126, 13, '#ffe9a8', 'left', 'bold');
   // floating combat popups (damage / plunder numbers over the target)
   if (run.floaters) {
     for (const f of run.floaters) {
