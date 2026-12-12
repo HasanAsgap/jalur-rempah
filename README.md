@@ -1,6 +1,8 @@
 # JALUR REMPAH — Indonesian Spice Route
 
-[![make.fun](https://img.shields.io/badge/make.fun-best--roguelike--deckbuilder-blue)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261211-1600)
+[![make.fun](https://make.fun/badge/best-roguelike-deckbuilder-game-20261211-1600.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261211-1600)
+[![rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261211-1600/HasanAsgap/jalur-rempah/rank.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261211-1600)
+[![reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261211-1600/HasanAsgap/jalur-rempah/reward.svg)](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261211-1600)
 
 A roguelike deckbuilder on the Indonesian spice route. Captain a Pinisi,
 build a deck of spice, wind, poison, and plunder cards, sail a branching
