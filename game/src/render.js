@@ -696,7 +696,7 @@ function drawEnemy(ctx, e, x, y, size, run) {
   drawWake(ctx, x + s / 2, waterY + 4, s);
   const bodyColor = e.alive ? (isCreature ? ({ fang: '#2e7d6b', kraken: '#6b5a8a', storm: '#5a6b7a', ghost: '#d9c9a8', dragon: '#a83c22' }[e.icon] || '#2e7d6b') : '#5a3a1a') : '#555';
   if (isCreature) {
-    drawCreature(ctx, x + s / 2, y + s * 0.08, s * 0.85, e.icon, bodyColor);
+    drawCreature(ctx, x + s / 2, y + s * (e.icon==='dragon'?0.22:0.08), s * (e.icon==='dragon'?0.62:0.85), e.icon, bodyColor);
   } else {
     // elite captains sail a distinct 3-mast galleon with dark tattered sails,
     // so the cover never shows two cloned basic boats
@@ -989,7 +989,7 @@ function drawCombat(ctx, run, zones, mouse) {
   text(ctx, `Turn ${c.turn} · ${c.kind === 'boss' ? 'BOSS' : c.kind === 'elite' ? 'ELITE' : 'BATTLE'} · Floor ${run.floor + 1}/13`, W - 40, 92, 18, C.gold, 'right', 'bold');
   panel(ctx, W - 390, 108, 350, 34, 'rgba(4,26,36,0.9)', C.gold);
   drawIcon(ctx, 'wind', W - 366, 125, 18, '#7fd4c1');
-  text(ctx, c.monsoon === 'headwind' ? 'MONSOON HEADWIND +4 BLK · NEXT TAILWIND' : 'MONSOON TAILWIND DRAW+1 · NEXT HEADWIND', W - 374, 126, 11, '#ffe9a8', 'left', 'bold');
+  text(ctx, c.monsoon === 'headwind' ? 'MONSOON HEADWIND +4 BLK · NEXT TAILWIND' : 'MONSOON TAILWIND DRAW+1 · NEXT HEADWIND', W - 360, 126, 11, '#ffe9a8', 'left', 'bold');
   ctx.strokeStyle = c.monsoon === 'headwind' ? 'rgba(127,212,255,0.55)' : 'rgba(255,213,79,0.28)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
   for (let i = 0; i < 7; i++) { const wy = 150 + i * 38; ctx.beginPath(); ctx.moveTo(330 + (i % 3) * 90, wy); ctx.quadraticCurveTo(620, wy - 18, 900 - (i % 2) * 120, wy + 4); ctx.stroke(); }
   // floating combat popups (damage / plunder numbers over the target)
