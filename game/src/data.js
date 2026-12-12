@@ -151,7 +151,7 @@ export const ELITES = [
 export const BOSSES = [
   { id: 'kapten-hitam', name: 'Black Pirate Captain', icon: 'flag', hp: 78, act: 1, moves: [{ k: 'atk', d: 12 }, { k: 'atk', d: 8, hits: 2 }, { k: 'block', b: 14 }, { k: 'str', s: 2 }] },
   { id: 'naga-samudra', name: 'Ocean Dragon', icon: 'dragon', hp: 118, act: 2, moves: [{ k: 'atk', d: 18 }, { k: 'poison', d: 7, p: 4 }, { k: 'atk', d: 11, hits: 2 }, { k: 'str', s: 3 }] },
-  { id: 'raja-rempah', name: 'Cursed Spice King', icon: 'crown', hp: 150, act: 3, moves: [{ k: 'atk', d: 20 }, { k: 'vuln', d: 10, v: 2 }, { k: 'atk', d: 13, hits: 2 }, { k: 'heal', h: 20 }] },
+  { id: 'raja-rempah', name: 'Sang Naga Banda Api', icon: 'crown', hp: 150, act: 3, moves: [{ k: 'atk', d: 20 }, { k: 'vuln', d: 10, v: 2 }, { k: 'atk', d: 13, hits: 2 }, { k: 'heal', h: 20 }] },
 ];
 
 // ---- Event: pilihan 2, hasil langsung ----
