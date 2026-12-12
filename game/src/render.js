@@ -448,7 +448,7 @@ export function drawCard(ctx, card, x, y, w, h, opts = {}) {
   let ty = y + h * 0.76;
   ctx.fillStyle = '#4a3520'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const ln of lines) { ctx.fillText(ln, x + w / 2, ty); ty += 16; }
-  if (base.cargo) { panel(ctx, x + 8, y + h - 30, w - 16, 22, '#7a3b12', '#ffd54f'); text(ctx, 'SEALED +12d', x + w / 2, y + h - 18, 10, '#ffe9a8', 'center', 'bold'); }
+  if (base.cargo) { panel(ctx, x + 8, y + h - 30, w - 16, 22, '#7a3b12', '#ffd54f'); text(ctx, 'CARGO +12d', x + w / 2, y + h - 18, 10, '#ffe9a8', 'center', 'bold'); }
   if (opts.price !== undefined) {
     panel(ctx, x + w / 2 - 42, y + h - 6, 84, 26, '#3a2a12', C.gold);
     drawIcon(ctx, 'coin', x + w / 2 - 24, y + h + 7, 14, C.gold);
