@@ -328,8 +328,9 @@ function bgSea(ctx, run) {
     return;
   }
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#0a1a33'); g.addColorStop(0.28, '#123a52'); g.addColorStop(0.36, '#8a6a35');
-  g.addColorStop(0.44, '#3a4a3a'); g.addColorStop(1, '#0a2e3a');
+  const actPal = run.act === 3 ? ['#070a24', '#141038', '#5a1a1a', '#1a1030', '#050818'] : run.act === 2 ? ['#2a1408', '#5a2a10', '#b87333', '#143a3a', '#082a30'] : ['#0a2a44', '#17617a', '#d9a441', '#2e6b5e', '#0a3a44'];
+  g.addColorStop(0, actPal[0]); g.addColorStop(0.28, actPal[1]); g.addColorStop(0.36, actPal[2]);
+  g.addColorStop(0.44, actPal[3]); g.addColorStop(1, actPal[4]);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // low sun glow on the horizon (behind the masts, ~32% down)
   const sun = ctx.createRadialGradient(W * 0.72, H * 0.32, 10, W * 0.72, H * 0.32, 260);
@@ -350,6 +351,7 @@ function bgSea(ctx, run) {
     ctx.beginPath(); ctx.moveTo(1012, 268); ctx.lineTo(1012, 192); ctx.lineTo(1088, 268); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(1004, 268); ctx.lineTo(1004, 212); ctx.lineTo(948, 268); ctx.closePath(); ctx.fill();
   }
+  if (run.act === 3) { ctx.fillStyle = 'rgba(10,6,24,0.9)'; ctx.beginPath(); ctx.moveTo(820, 300); ctx.lineTo(980, 120); ctx.lineTo(1140, 300); ctx.closePath(); ctx.fill(); ctx.fillStyle = 'rgba(255,90,40,0.9)'; ctx.beginPath(); ctx.arc(980, 128, 16, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = 'rgba(255,120,60,0.7)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(980, 140); ctx.lineTo(950, 230); ctx.stroke(); }
   // stars in the upper sky
   ctx.fillStyle = 'rgba(255,255,255,0.5)';
   const starPts = [[60, 90], [180, 60], [320, 110], [520, 70], [700, 100], [900, 60], [1080, 90], [1210, 70], [240, 150], [640, 140], [980, 150]];
