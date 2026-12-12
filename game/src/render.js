@@ -406,7 +406,7 @@ export function drawCard(ctx, card, x, y, w, h, opts = {}) {
   ctx.save();
   ctx.beginPath(); ctx.rect(x + 6, y + 32, w - 12, h - 38); ctx.clip();
   ctx.globalAlpha = 0.14;
-  const rcx = x + w / 2, rcy = y + h * 0.42, rr2 = h * 0.26;
+  const rcx = x + w / 2, rcy = y + h * 0.42, rr2 = h * 0.13;
   ctx.strokeStyle = base.type === 'attack' ? '#a83c22' : base.type === 'skill' ? '#1f6f8b' : '#6b3fa0';
   ctx.lineWidth = 2;
   for (let i = 0; i < 8; i++) {
@@ -431,7 +431,7 @@ export function drawCard(ctx, card, x, y, w, h, opts = {}) {
   // woodcut medallion ring so the art box reads as deliberately filled;
   // the icon is scaled up ~40% to fill the ring, over a tinted woodblock
   // background disc with radial hatching
-  const iconR = h * 0.30;
+  const iconR = h * 0.17;
   ctx.beginPath(); ctx.arc(x + w / 2, y + h * 0.42, iconR + 10, 0, Math.PI * 2);
   const tint = ctx.createRadialGradient(x + w / 2, y + h * 0.42, 4, x + w / 2, y + h * 0.42, iconR + 10);
   tint.addColorStop(0, base.cargo ? 'rgba(217,164,65,0.55)' : base.type === 'attack' ? 'rgba(168,60,34,0.45)' : base.type === 'skill' ? 'rgba(31,111,139,0.45)' : 'rgba(107,63,160,0.45)');
@@ -441,7 +441,7 @@ export function drawCard(ctx, card, x, y, w, h, opts = {}) {
   ctx.beginPath(); ctx.arc(x + w / 2, y + h * 0.42, iconR + 4, 0, Math.PI * 2);
   ctx.strokeStyle = 'rgba(43,29,14,0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.strokeStyle = 'rgba(22,17,13,0.14)'; ctx.lineWidth = 1; for (let i = -4; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x + 14, y + h * 0.42 + i * 9); ctx.lineTo(x + w - 14, y + h * 0.42 + i * 9 - 18); ctx.stroke(); }
-  drawIcon(ctx, base.icon, x + w / 2, y + h * 0.42, Math.floor(h * 0.52), base.type === 'attack' ? '#a83c22' : base.type === 'skill' ? '#1f6f8b' : '#6b3fa0');
+  drawIcon(ctx, base.icon, x + w / 2, y + h * 0.42, Math.floor(h * 0.30), base.type === 'attack' ? '#a83c22' : base.type === 'skill' ? '#1f6f8b' : '#6b3fa0');
   text(ctx, base.name, x + w / 2, y + h * 0.68, 15, C.ink, 'center', 'bold');
   ctx.font = '13px sans-serif';
   const lines = wrapCardText(ctx, base.text, w - 18);
@@ -754,8 +754,8 @@ function drawRelicRow(ctx, run, x, y, maxN = 24) {
 
 function drawHUD(ctx, run, zones) {
   panel(ctx, 0, 0, W, 64, 'rgba(4,26,36,0.95)', C.gold);
-  drawIcon(ctx, 'chili', 30, 32, 22, C.gold);
-  text(ctx, 'JALUR REMPAH', 46, 32, 22, C.gold, 'left', 'bold');
+  
+  text(ctx, 'JALUR REMPAH', 24, 32, 22, C.gold, 'left', 'bold');
   text(ctx, `Act ${run.act} · ${ACTS[run.act - 1].name}`, 250, 32, 15, C.white, 'left');
   hpBar(ctx, 430, 22, 220, 20, run.hp, run.maxHp);
   drawIcon(ctx, 'heart', 412, 32, 16, '#e05252');

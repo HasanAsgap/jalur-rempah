@@ -16,7 +16,7 @@ export const CARDS = [
   { id: 'serangan-ombak', name: 'Wave Strike', icon: 'wave', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 5 damage to ALL enemies.', fx: { dmg: 5, aoe: true }, up: { dmg: 3 } },
   { id: 'panah-beracun', name: 'Venom Arrow', icon: 'bow', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 5 damage. Apply 3 Poison.', fx: { dmg: 5, poison: 3 }, up: { dmg: 2, poison: 2 } },
   { id: 'sabet-parang', name: 'Parang Sweep', icon: 'machete', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 6 damage. Draw 1 card. Plunder 3 Ducats.', fx: { dmg: 6, draw: 1, gold: 3 }, up: { dmg: 3, draw: 1, gold: 2 } },
-  { id: 'tendangan-badai', name: 'Badik Kilat', icon: 'boot', cost: 0, type: 'attack', rarity: 'common', text: 'Deal 3 damage.', fx: { dmg: 3 }, up: { dmg: 2 } },
+  { id: 'tendangan-badai', name: 'Badik Kilat', icon: 'sword', cost: 0, type: 'attack', rarity: 'common', text: 'Deal 3 damage.', fx: { dmg: 3 }, up: { dmg: 2 } },
   { id: 'tembak-meriam', name: 'Cannon Shot', icon: 'bomb', cost: 2, type: 'attack', rarity: 'common', text: 'Deal 14 damage.', fx: { dmg: 14 }, up: { dmg: 5 } },
   { id: 'ledakan-racun', name: 'Venom Burst', icon: 'venomSkull', cost: 1, type: 'attack', rarity: 'common', text: 'Deal 3 damage. Trigger all Poison on the target now.', fx: { dmg: 3, poisonBurst: true }, up: { dmg: 2 } },
   { id: 'serbuan-kapal', name: 'Ship Charge', icon: 'boat', cost: 2, type: 'attack', rarity: 'common', text: 'Deal 10 damage. Gain 4 Block.', fx: { dmg: 10, block: 4 }, up: { dmg: 3, block: 2 } },
@@ -68,7 +68,7 @@ export const CARDS = [
   { id: 'racun-raja', name: 'King\'s Venom', icon: 'skull', cost: 2, type: 'attack', rarity: 'rare', text: 'Apply 10 Poison.', fx: { poison: 10 }, up: { poison: 4 } },
   { id: 'hantaman-badai', name: 'Tempest Slam', icon: 'storm', cost: 3, type: 'attack', rarity: 'rare', text: 'Deal 20 damage. Apply 3 Vulnerable.', fx: { dmg: 20, vuln: 3 }, up: { dmg: 6, vuln: 1 } },
   // ---- rare skills ----
-  { id: 'pesta-rempah', cargo: true, name: 'Spice Feast', icon: 'star', cost: 2, type: 'skill', rarity: 'rare', text: 'CARGO. Draw 4 cards. Gain 1 Wind. Heal 5. Hold to export.', fx: { draw: 4, energy: 1, heal: 5 }, up: { draw: 1, heal: 3 } },
+  { id: 'pesta-rempah', cargo: true, name: 'Spice Feast', icon: 'coin', cost: 2, type: 'skill', rarity: 'rare', text: 'CARGO. Draw 4 cards. Gain 1 Wind. Heal 5. Hold to export.', fx: { draw: 4, energy: 1, heal: 5 }, up: { draw: 1, heal: 3 } },
   { id: 'perisai-dewa', name: 'Perisai Majapahit', icon: 'shield', cost: 3, type: 'skill', rarity: 'rare', text: 'Gain 22 Block.', fx: { block: 22 }, up: { block: 8 } },
   { id: 'doa-leluhur', name: 'Ancestor\'s Prayer', icon: 'lotus', cost: 2, type: 'skill', rarity: 'rare', text: 'Heal 14. Draw 2 cards.', fx: { heal: 14, draw: 2 }, up: { heal: 5, draw: 1 } },
   // ---- rare powers ----
@@ -151,7 +151,7 @@ export const ELITES = [
 export const BOSSES = [
   { id: 'kapten-hitam', name: 'Black Pirate Captain', icon: 'flag', hp: 78, act: 1, moves: [{ k: 'atk', d: 12 }, { k: 'atk', d: 8, hits: 2 }, { k: 'block', b: 14 }, { k: 'str', s: 2 }] },
   { id: 'naga-samudra', name: 'Ocean Dragon', icon: 'dragon', hp: 118, act: 2, moves: [{ k: 'atk', d: 18 }, { k: 'poison', d: 7, p: 4 }, { k: 'atk', d: 11, hits: 2 }, { k: 'str', s: 3 }] },
-  { id: 'raja-rempah', name: 'Sang Naga Banda Api', icon: 'crown', hp: 150, act: 3, moves: [{ k: 'atk', d: 20 }, { k: 'vuln', d: 10, v: 2 }, { k: 'atk', d: 13, hits: 2 }, { k: 'heal', h: 20 }] },
+  { id: 'raja-rempah', name: 'Sang Naga Banda Api', icon: 'dragon', hp: 150, act: 3, moves: [{ k: 'atk', d: 20 }, { k: 'vuln', d: 10, v: 2 }, { k: 'atk', d: 13, hits: 2 }, { k: 'heal', h: 20 }] },
 ];
 
 // ---- Event: pilihan 2, hasil langsung ----
