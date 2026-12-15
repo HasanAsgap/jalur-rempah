@@ -1,1 +1,12 @@
 out/
+
+# Secrets/internal (never public)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*keypair*
+*claim-code*
+.mcp-tokens.json
+STATE.md
